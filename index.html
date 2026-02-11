@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust - Travel Experiences</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">✈️ Wanderlust</div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#destinations" class="nav-link">Destinations</a></li>
+                <li><a href="#tips" class="nav-link">Travel Tips</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+            </ul>
+            <button class="add-btn" id="addDestinationBtn">+ Add Destination</button>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Document Your Adventures</h1>
+            <p class="hero-subtitle">Share your travel experiences, photos, and tips with the world</p>
+            <button class="cta-btn" onclick="document.getElementById('destinations').scrollIntoView({behavior: 'smooth'})">
+                Explore Destinations
+            </button>
+        </div>
+    </section>
+
+    <section id="destinations" class="destinations-section">
+        <div class="container">
+            <h2 class="section-title">Featured Destinations</h2>
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="beach">Beach</button>
+                <button class="filter-btn" data-filter="mountain">Mountain</button>
+                <button class="filter-btn" data-filter="city">City</button>
+                <button class="filter-btn" data-filter="adventure">Adventure</button>
+            </div>
+            <div class="destinations-grid" id="destinationsGrid"></div>
+        </div>
+    </section>
+
+    <section id="tips" class="tips-section">
+        <div class="container">
+            <h2 class="section-title">Travel Tips</h2>
+            <div class="tips-grid" id="tipsGrid"></div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2 class="section-title">Photo Gallery</h2>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+    </section>
+
+    <div class="modal" id="destinationModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add New Destination</h2>
+            <form id="destinationForm">
+                <input type="text" id="destName" placeholder="Destination Name" required>
+                <select id="destCategory" required>
+                    <option value="">Select Category</option>
+                    <option value="beach">Beach</option>
+                    <option value="mountain">Mountain</option>
+                    <option value="city">City</option>
+                    <option value="adventure">Adventure</option>
+                </select>
+                <textarea id="destDescription" placeholder="Description" rows="4" required></textarea>
+                <input type="text" id="destImage" placeholder="Image URL (or use placeholder)" required>
+                <input type="text" id="destTips" placeholder="Quick tips (comma separated)">
+                <button type="submit" class="submit-btn">Add Destination</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="detailModal">
+        <div class="modal-content detail-modal">
+            <span class="close">&times;</span>
+            <div id="detailContent"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="imageModal">
+        <span class="close">&times;</span>
+        <img class="modal-image" id="modalImage" src="" alt="">
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Wanderlust. Document your journey, inspire others.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
